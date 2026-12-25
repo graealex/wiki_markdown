@@ -14,6 +14,8 @@ Image button. To make one smaller, put a width after its name:
 
     ![network plan|300](/web/image/123)
 
+On the page, a click on a picture opens it large, with zoom, rotate and download.
+
 To link to another page, put its title in double brackets: `[[Backup]]`, or
 `[[Backup|the backup plan]]` if the link should read differently. A link to a
 page that does not exist yet is red, and clicking it creates the page.

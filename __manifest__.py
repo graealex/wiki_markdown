@@ -1,7 +1,7 @@
 {
     "name": "Wiki",
     "summary": "Markdown wiki with page tree, live preview, images and history",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Productivity",
     "author": "Milano Medien GmbH",
     "license": "LGPL-3",

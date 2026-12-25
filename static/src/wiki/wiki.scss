@@ -117,6 +117,10 @@
             max-width: 100%;
             height: auto;
             border-radius: 4px;
+            cursor: zoom-in;
+        }
+        a img.o_wiki_img {
+            cursor: pointer;
         }
         blockquote {
             margin-left: 0;

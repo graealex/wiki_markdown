@@ -3,6 +3,7 @@ import { Component, markup, onMounted, onWillStart, onWillUnmount, proxy, signal
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
+import { useFileViewer } from "@web/core/file_viewer/file_viewer_hook";
 import { deserializeDateTime, formatDateTime } from "@web/core/l10n/dates";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
@@ -57,6 +58,7 @@ export class Wiki extends Component {
         this.orm = useService("orm");
         this.dialog = useService("dialog");
         this.notification = useService("notification");
+        this.fileViewer = useFileViewer();
 
         this.titleIndex = new Map();
         this.previewTimer = null;
@@ -395,6 +397,12 @@ export class Wiki extends Component {
     }
 
     async onContentClick(ev) {
+        const image = ev.target.closest("img.o_wiki_img");
+        if (image && !image.closest("a")) {
+            ev.preventDefault();
+            this.openImage(image);
+            return;
+        }
         const link = ev.target.closest("a.o_wiki_link");
         if (!link) {
             return;
@@ -415,6 +423,25 @@ export class Wiki extends Component {
         if (create) {
             await this.newPage(this.state.pageId, title);
         }
+    }
+
+    /** Show a picture of the page in Odoo's viewer (zoom, rotate, download). */
+    openImage(image) {
+        const content = image.closest(".o_wiki_content");
+        const images = [...content.querySelectorAll("img.o_wiki_img")].filter((img) => !img.closest("a"));
+        const files = images.map((img) => {
+            const source = img.currentSrc || img.src;
+            const attachment = (img.getAttribute("src") || "").match(/^\/web\/(?:image|content)\/(\d+)/);
+            return {
+                name: img.alt || _t("Image"),
+                defaultSource: source,
+                downloadUrl: attachment ? `/web/content/${attachment[1]}?download=true` : source,
+                mimetype: "image/*",
+                isImage: true,
+                isViewable: true,
+            };
+        });
+        this.fileViewer.open(files[images.indexOf(image)], files);
     }
 
     // ------------------------------------------------------------------
