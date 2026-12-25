@@ -1,0 +1,649 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* wiki_markdown
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 03:11+0000\n"
+"PO-Revision-Date: 2026-12-25 03:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid ""
+"%(created)s pages created, %(updated)s pages updated, %(files)s files "
+"embedded."
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-python
+#: code:addons/wiki_markdown/models/wiki_page.py:0
+msgid "%s (copy)"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "(top level)"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-python
+#: code:addons/wiki_markdown/models/wiki_page.py:0
+msgid "A page cannot be placed below one of its own subpages."
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-python
+#: code:addons/wiki_markdown/models/wiki_page.py:0
+msgid "A page needs a title."
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-python
+#: code:addons/wiki_markdown/models/wiki_page.py:0
+msgid ""
+"A page with the title \"%s\" already exists. Titles have to be unique, "
+"because links refer to them."
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page__active
+msgid "Active"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Add subpage"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.actions.act_window,name:wiki_markdown.wiki_page_action
+#: model:ir.ui.menu,name:wiki_markdown.wiki_menu_pages
+msgid "All Pages"
+msgstr ""
+
+#. module: wiki_markdown
+#: model_terms:ir.ui.view,arch_db:wiki_markdown.wiki_page_view_form
+#: model_terms:ir.ui.view,arch_db:wiki_markdown.wiki_page_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "B"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Back"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Bold (Ctrl+B)"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Bulleted list"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Cancel"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Changes"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Code"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "Column %s"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "Confirmation"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Content"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page__body_md
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page_revision__body_md
+msgid "Content (Markdown)"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "Create page"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Create the first page"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Create the first page, or import existing Markdown files."
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page__create_uid
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page_revision__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page__create_date
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page_revision__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "Delete"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Delete page"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid ""
+"Delete the page \"%s\" with its history and embedded files? Subpages move up"
+" one level."
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "Discard changes"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page__display_name
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page_revision__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Edit"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Export page with subpages and files (.zip)"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Export the whole wiki (.zip)"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Export this page (.md)"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "H"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Heading"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "History"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "I"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page__id
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page_revision__id
+msgid "ID"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Image"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Import"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Import (.md, .zip)"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid ""
+"Insert images or files. They can also be pasted or dropped into the text."
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Italic (Ctrl+I)"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page__write_uid
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page_revision__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page__write_date
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page_revision__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "Last edited %(date)s"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "Last edited %(date)s by %(user)s"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Link"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Link (Ctrl+K)"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Link to another wiki page"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Linked from"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "List"
+msgstr ""
+
+#. module: wiki_markdown
+#: model_terms:ir.ui.view,arch_db:wiki_markdown.wiki_page_view_form
+msgid "Markdown"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.module.module,summary:base.module_wiki_markdown
+msgid "Markdown wiki with page tree, live preview, images and history"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "More"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#. odoo-python
+#: code:addons/wiki_markdown/models/wiki_page.py:0
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "New page"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "New top-level page"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-python
+#: code:addons/wiki_markdown/models/wiki_page.py:0
+msgid "No Markdown file (.md) was found in the selected files."
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "No difference to the version before."
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "No page found."
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Numbered list"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "Ok"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page_revision__page_id
+#: model_terms:ir.ui.view,arch_db:wiki_markdown.wiki_page_view_search
+msgid "Page"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "Page title"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page__parent_id
+#: model_terms:ir.ui.view,arch_db:wiki_markdown.wiki_page_view_search
+msgid "Parent Page"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page__parent_path
+msgid "Parent Path"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Parent page"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "Please enter a title."
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Preview"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Quote"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "Restore"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid ""
+"Restore the content of %s? The current content stays available in the "
+"history."
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Restore this version"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page__revision_count
+msgid "Revision Count"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page__revision_ids
+#: model_terms:ir.ui.view,arch_db:wiki_markdown.wiki_page_view_form
+#: model_terms:ir.ui.view,arch_db:wiki_markdown.wiki_page_view_list
+msgid "Revisions"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Save"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "Save anyway"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Search pages"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page__child_ids
+msgid "Subpages"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Table"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Task"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Task list"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-python
+#: code:addons/wiki_markdown/models/wiki_page.py:0
+msgid ""
+"The characters [ ] and | cannot be used in a page title, because they are "
+"part of the link syntax."
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "The page \"%s\" does not exist yet. Create it?"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "This page has no content yet."
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "This page has unsaved changes. Discard them?"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid ""
+"This page was changed by someone else while you were editing it. Save "
+"anyway? The other version stays available in the history."
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "This wiki is empty"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page__name
+#: model:ir.model.fields,field_description:wiki_markdown.field_wiki_page_revision__name
+#: model_terms:ir.ui.view,arch_db:wiki_markdown.wiki_page_view_form
+msgid "Title"
+msgstr ""
+
+#. module: wiki_markdown
+#: model_terms:ir.ui.view,arch_db:wiki_markdown.wiki_page_view_search
+msgid "Top-level pages"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Uploading…"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.actions.client,name:wiki_markdown.wiki_action
+#: model:ir.module.module,shortdesc:base.module_wiki_markdown
+#: model:ir.ui.menu,name:wiki_markdown.wiki_menu_root
+#: model:ir.ui.menu,name:wiki_markdown.wiki_menu_wiki
+msgid "Wiki"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model,name:wiki_markdown.model_wiki_page
+msgid "Wiki Page"
+msgstr ""
+
+#. module: wiki_markdown
+#: model:ir.model,name:wiki_markdown.model_wiki_page_revision
+msgid "Wiki Page Revision"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "Write Markdown here. Paste or drop images to embed them."
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.xml:0
+msgid "[[Page]]"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "bold text"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "code"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "italic text"
+msgstr ""
+
+#. module: wiki_markdown
+#. odoo-javascript
+#: code:addons/wiki_markdown/static/src/wiki/wiki.js:0
+msgid "link text"
+msgstr ""

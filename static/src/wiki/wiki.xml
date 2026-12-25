@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="wiki_markdown.Wiki">
+        <div class="o_action o_wiki d-flex flex-row h-100 w-100 overflow-hidden">
+
+            <!-- Page tree -->
+            <aside class="o_wiki_sidebar d-flex flex-column border-end flex-shrink-0">
+                <div class="d-flex gap-2 p-2 border-bottom">
+                    <input
+                        type="search"
+                        class="o_wiki_search form-control form-control-sm"
+                        placeholder="Search pages"
+                        t-att-value="this.state.search"
+                        t-on-input="this.onSearchInput"
+                    />
+                    <button
+                        class="o_wiki_new btn btn-primary btn-sm text-nowrap"
+                        title="New top-level page"
+                        t-on-click="() => this.newPage(false)"
+                    >New page</button>
+                </div>
+                <div class="o_wiki_tree flex-grow-1 overflow-auto py-1">
+                    <t t-if="this.state.searchResults">
+                        <div t-if="!this.state.searchResults.length" class="px-3 py-2 text-muted">No page found.</div>
+                        <t t-foreach="this.state.searchResults" t-as="result" t-key="result.id">
+                            <div
+                                class="o_wiki_node d-flex align-items-center px-3"
+                                t-att-class="{ o_wiki_node_active: result.id === this.state.pageId }"
+                            >
+                                <span
+                                    role="button"
+                                    class="o_wiki_node_title flex-grow-1 text-truncate"
+                                    t-on-click="() => this.openPage(result.id)"
+                                    t-out="result.name"
+                                />
+                            </div>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <t t-foreach="this.treeNodes" t-as="node" t-key="node.page.id">
+                            <div
+                                class="o_wiki_node d-flex align-items-center pe-1"
+                                t-att-class="{ o_wiki_node_active: node.page.id === this.state.pageId }"
+                                t-attf-style="padding-left: {{ 4 + node.depth * 16 }}px"
+                            >
+                                <span
+                                    class="o_wiki_caret"
+                                    t-att-role="node.hasChildren ? 'button' : undefined"
+                                    t-on-click="() => node.hasChildren and this.toggleFold(node.page.id)"
+                                >
+                                    <i
+                                        t-if="node.hasChildren"
+                                        class="oi"
+                                        t-att-data-icon="node.folded ? 'keyboard_arrow_right' : 'keyboard_arrow_down'"
+                                    />
+                                </span>
+                                <span
+                                    role="button"
+                                    class="o_wiki_node_title flex-grow-1 text-truncate"
+                                    t-att-title="node.page.name"
+                                    t-on-click="() => this.openPage(node.page.id)"
+                                    t-out="node.page.name"
+                                />
+                                <button
+                                    class="o_wiki_node_add btn btn-sm btn-link p-0 px-1"
+                                    title="Add subpage"
+                                    t-on-click="() => this.newPage(node.page.id)"
+                                ><i class="oi" data-icon="add" /></button>
+                            </div>
+                        </t>
+                    </t>
+                </div>
+            </aside>
+
+            <main class="o_wiki_main flex-grow-1 d-flex flex-column overflow-hidden">
+
+                <!-- No page yet -->
+                <t t-if="!this.state.page">
+                    <div class="m-auto text-center p-5">
+                        <h2>This wiki is empty</h2>
+                        <p class="text-muted">Create the first page, or import existing Markdown files.</p>
+                        <button class="btn btn-primary me-2" t-on-click="() => this.newPage(false)">Create the first page</button>
+                        <button class="btn btn-secondary" t-on-click="this.pickImport">Import</button>
+                    </div>
+                </t>
+
+                <!-- Reading -->
+                <t t-elif="this.state.mode === 'read'">
+                    <div class="o_wiki_toolbar d-flex align-items-center gap-2 px-3 py-2 border-bottom">
+                        <nav class="o_wiki_breadcrumbs flex-grow-1 text-truncate text-muted">
+                            <t t-foreach="this.breadcrumbs" t-as="crumb" t-key="crumb.id">
+                                <span role="button" class="o_wiki_crumb" t-on-click="() => this.openPage(crumb.id)" t-out="crumb.name" />
+                                <span class="mx-1">/</span>
+                            </t>
+                            <span t-out="this.state.page.name" />
+                        </nav>
+                        <button class="o_wiki_edit btn btn-primary btn-sm" t-on-click="this.startEdit">Edit</button>
+                        <button class="btn btn-secondary btn-sm" t-on-click="() => this.newPage(this.state.pageId)">Add subpage</button>
+                        <Dropdown>
+                            <button class="o_wiki_more btn btn-secondary btn-sm" title="More">
+                                <i class="oi" data-icon="more_vert" />
+                            </button>
+                            <t t-set-slot="content">
+                                <DropdownItem onSelected.bind="this.openHistory">History</DropdownItem>
+                                <div class="dropdown-divider" />
+                                <DropdownItem onSelected.bind="this.exportMarkdown">Export this page (.md)</DropdownItem>
+                                <DropdownItem onSelected.bind="this.exportPageZip">Export page with subpages and files (.zip)</DropdownItem>
+                                <DropdownItem onSelected.bind="this.exportAllZip">Export the whole wiki (.zip)</DropdownItem>
+                                <DropdownItem onSelected.bind="this.pickImport">Import (.md, .zip)</DropdownItem>
+                                <div class="dropdown-divider" />
+                                <DropdownItem class="'text-danger'" onSelected.bind="this.deletePage">Delete page</DropdownItem>
+                            </t>
+                        </Dropdown>
+                    </div>
+                    <div class="o_wiki_scroll flex-grow-1 overflow-auto">
+                        <article class="o_wiki_article mx-auto px-4 py-4">
+                            <h1 class="o_wiki_title" t-out="this.state.page.name" />
+                            <div class="o_wiki_meta text-muted small mb-4" t-out="this.lastEdited" />
+                            <div class="o_wiki_content" t-on-click="this.onContentClick" t-out="this.pageHtml" />
+                            <p t-if="!this.state.page.body_md" class="text-muted fst-italic">This page has no content yet.</p>
+                            <div t-if="this.subpages.length" class="o_wiki_related mt-5 pt-3 border-top">
+                                <div class="text-muted small text-uppercase mb-1">Subpages</div>
+                                <t t-foreach="this.subpages" t-as="subpage" t-key="subpage.id">
+                                    <div><span role="button" class="o_wiki_crumb" t-on-click="() => this.openPage(subpage.id)" t-out="subpage.name" /></div>
+                                </t>
+                            </div>
+                            <div t-if="this.state.backlinks.length" class="o_wiki_related mt-4 pt-3 border-top">
+                                <div class="text-muted small text-uppercase mb-1">Linked from</div>
+                                <t t-foreach="this.state.backlinks" t-as="backlink" t-key="backlink.id">
+                                    <div><span role="button" class="o_wiki_crumb" t-on-click="() => this.openPage(backlink.id)" t-out="backlink.name" /></div>
+                                </t>
+                            </div>
+                        </article>
+                    </div>
+                </t>
+
+                <!-- Editing -->
+                <t t-elif="this.state.mode === 'edit'">
+                    <div class="o_wiki_toolbar d-flex align-items-center gap-2 px-3 py-2 border-bottom">
+                        <input
+                            type="text"
+                            class="o_wiki_title_input form-control flex-grow-1"
+                            placeholder="Title"
+                            t-ref="this.titleRef"
+                            t-model.proxy="this.state.draft.name"
+                            t-on-keydown="this.onTitleKeydown"
+                        />
+                        <select class="o_wiki_parent form-select form-select-sm" title="Parent page" t-on-change="this.onParentChange">
+                            <option value="" t-att-selected="!this.state.draft.parentId">(top level)</option>
+                            <t t-foreach="this.parentOptions" t-as="option" t-key="option.id">
+                                <option t-att-value="option.id" t-att-selected="option.id === this.state.draft.parentId" t-out="option.label" />
+                            </t>
+                        </select>
+                        <button
+                            class="o_wiki_save btn btn-primary btn-sm"
+                            t-att-disabled="this.state.saving or this.state.uploading gt 0"
+                            t-on-click="this.save"
+                        >Save</button>
+                        <button class="o_wiki_cancel btn btn-secondary btn-sm" t-on-click="this.cancelEdit">Cancel</button>
+                    </div>
+                    <div class="o_wiki_format d-flex flex-wrap align-items-center gap-1 px-3 py-1 border-bottom">
+                        <button class="btn btn-sm btn-light fw-bold" title="Bold (Ctrl+B)" t-on-click="this.formatBold">B</button>
+                        <button class="btn btn-sm btn-light fst-italic" title="Italic (Ctrl+I)" t-on-click="this.formatItalic">I</button>
+                        <button class="btn btn-sm btn-light" title="Heading" t-on-click="() => this.prefixLines('## ')">H</button>
+                        <button class="btn btn-sm btn-light" title="Bulleted list" t-on-click="() => this.prefixLines('- ')">List</button>
+                        <button class="btn btn-sm btn-light" title="Numbered list" t-on-click="() => this.prefixLines('1. ')">1.</button>
+                        <button class="btn btn-sm btn-light" title="Task list" t-on-click="() => this.prefixLines('- [ ] ')">Task</button>
+                        <button class="btn btn-sm btn-light" title="Quote" t-on-click="() => this.prefixLines('> ')">Quote</button>
+                        <button class="btn btn-sm btn-light font-monospace" title="Code" t-on-click="this.formatCode">Code</button>
+                        <button class="btn btn-sm btn-light" title="Table" t-on-click="this.insertTable">Table</button>
+                        <button class="btn btn-sm btn-light" title="Link (Ctrl+K)" t-on-click="this.formatLink">Link</button>
+                        <button class="btn btn-sm btn-light" title="Link to another wiki page" t-on-click="this.formatWikiLink">[[Page]]</button>
+                        <button class="o_wiki_image btn btn-sm btn-light" title="Insert images or files. They can also be pasted or dropped into the text." t-on-click="this.pickImage">
+                            <i class="oi" data-icon="image" /> Image
+                        </button>
+                        <span t-if="this.state.uploading gt 0" class="text-muted small ms-2">Uploading…</span>
+                        <button class="btn btn-sm btn-light ms-auto" t-att-class="{ active: this.state.showPreview }" t-on-click="this.togglePreview">Preview</button>
+                    </div>
+                    <div class="o_wiki_editor flex-grow-1 d-flex overflow-hidden">
+                        <textarea
+                            class="o_wiki_source flex-grow-1"
+                            spellcheck="true"
+                            placeholder="Write Markdown here. Paste or drop images to embed them."
+                            t-ref="this.editorRef"
+                            t-model.proxy="this.state.draft.body"
+                            t-on-input="this.onEditorInput"
+                            t-on-keydown="this.onEditorKeydown"
+                            t-on-paste="this.onPaste"
+                            t-on-drop="this.onDrop"
+                            t-on-dragover="this.onDragOver"
+                        />
+                        <div t-if="this.state.showPreview" class="o_wiki_preview overflow-auto border-start px-4 py-3">
+                            <h1 class="o_wiki_title" t-out="this.state.draft.name" />
+                            <div class="o_wiki_content" t-on-click="this.onContentClick" t-out="this.previewHtml" />
+                        </div>
+                    </div>
+                    <input type="file" class="d-none" multiple="multiple" t-ref="this.imageInputRef" t-on-change="this.onImagePicked" />
+                </t>
+
+                <!-- History -->
+                <t t-else="">
+                    <div class="o_wiki_toolbar d-flex align-items-center gap-2 px-3 py-2 border-bottom">
+                        <button class="btn btn-secondary btn-sm" t-on-click="this.closeHistory">
+                            <i class="oi" data-icon="arrow_back" /> Back
+                        </button>
+                        <div class="flex-grow-1 fw-bold text-truncate" t-out="this.state.page.name" />
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-light" t-att-class="{ active: this.state.revisionTab === 'diff' }" t-on-click="() => this.state.revisionTab = 'diff'">Changes</button>
+                            <button class="btn btn-sm btn-light" t-att-class="{ active: this.state.revisionTab === 'content' }" t-on-click="() => this.state.revisionTab = 'content'">Content</button>
+                        </div>
+                        <button
+                            t-if="this.state.revision"
+                            class="o_wiki_restore btn btn-primary btn-sm"
+                            t-on-click="this.restoreRevision"
+                        >Restore this version</button>
+                    </div>
+                    <div class="flex-grow-1 d-flex overflow-hidden">
+                        <div class="o_wiki_revisions overflow-auto border-end flex-shrink-0">
+                            <t t-foreach="this.state.revisions" t-as="revision" t-key="revision.id">
+                                <div
+                                    role="button"
+                                    class="o_wiki_revision px-3 py-2 border-bottom"
+                                    t-att-class="{ o_wiki_node_active: revision.id === this.state.revisionId }"
+                                    t-on-click="() => this.selectRevision(revision.id)"
+                                >
+                                    <div t-out="this.formatDate(revision.create_date)" />
+                                    <div class="text-muted small" t-out="revision.create_uid ? revision.create_uid[1] : ''" />
+                                </div>
+                            </t>
+                        </div>
+                        <div class="flex-grow-1 overflow-auto px-4 py-3">
+                            <t t-if="this.state.revisionTab === 'diff'">
+                                <div t-if="!this.state.diff.length" class="text-muted">No difference to the version before.</div>
+                                <div class="o_wiki_diff font-monospace">
+                                    <t t-foreach="this.state.diff" t-as="line" t-key="line_index">
+                                        <div t-att-class="'o_wiki_diff_' + line[0]" t-out="line[1] || ' '" />
+                                    </t>
+                                </div>
+                            </t>
+                            <t t-elif="this.state.revision">
+                                <h1 class="o_wiki_title" t-out="this.state.revision.name" />
+                                <div class="o_wiki_content" t-on-click="this.onContentClick" t-out="this.revisionHtml" />
+                            </t>
+                        </div>
+                    </div>
+                </t>
+
+            </main>
+
+            <input
+                type="file"
+                class="d-none"
+                multiple="multiple"
+                accept=".md,.markdown,.txt,.zip"
+                t-ref="this.importInputRef"
+                t-on-change="this.onImportPicked"
+            />
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem
+        id="wiki_menu_root"
+        name="Wiki"
+        action="wiki_action"
+        web_icon="wiki_markdown,static/description/icon.png"
+        sequence="45"
+    />
+    <menuitem id="wiki_menu_wiki" name="Wiki" parent="wiki_menu_root" action="wiki_action" sequence="10" />
+    <menuitem id="wiki_menu_pages" name="All Pages" parent="wiki_menu_root" action="wiki_page_action" sequence="20" />
+</odoo>

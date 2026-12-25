@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_wiki_page_user,wiki.page user,wiki.page,base.group_user,crud,
+access_wiki_page_revision_user,wiki.page.revision user,wiki.page.revision,base.group_user,r,
+access_wiki_page_revision_system,wiki.page.revision system,wiki.page.revision,base.group_system,crud,
